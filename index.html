@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hostel Common Room Booking Portal | Powered by LPU</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==================== SCREEN 1: LANDING & ADMIN LOGIN ==================== -->
+  <div id="login-screen" class="login-wrapper">
+
+    <!-- Top Navigation Bar -->
+    <nav class="login-nav">
+      <div class="lpu-brand">
+        <span class="lpu-dot"></span>
+        Powered by <strong>LPU</strong>
+      </div>
+      <div class="nav-links">
+        <button type="button" class="nav-link active-nav" id="nav-home" onclick="openTab('home')">HOME</button>
+        <button type="button" class="nav-link" id="nav-features" onclick="openTab('features')">FEATURES</button>
+        <button type="button" class="nav-link" id="nav-bookings" onclick="openBookingsNotice()">BOOKINGS</button>
+        <button type="button" class="nav-link" id="nav-enquiry" onclick="openTab('enquiry')">ENQUIRY</button>
+        <button type="button" class="nav-link" id="nav-team" onclick="openTab('team')">TEAM</button>
+      </div>
+    </nav>
+
+    <!-- Main Center Area -->
+    <div class="login-main">
+
+      <!-- Heading always visible on landing -->
+      <div class="hero-header">
+        <h1>Hostel Common Room Booking Portal</h1>
+        <p class="founders-line">Founders: <strong>Mehul Sharma</strong> &bull; <strong>Himanshu</strong> &bull; <strong>Dibyajyoti</strong></p>
+      </div>
+
+      <!-- TAB 1: ADMIN LOGIN (Default Open) -->
+      <div id="tab-home" class="glass-card login-tab">
+        <span class="pill-badge">ADMIN LOGIN</span>
+        <p class="card-subtext">Sign in with your Admin ID &amp; Password to manage hostel bookings</p>
+
+        <div id="login-msg" class="alert-box hidden"></div>
+
+        <form id="admin-login-form">
+          <div class="input-box">
+            <label for="admin-id">Admin ID</label>
+            <input type="text" id="admin-id" placeholder="Enter Admin ID (e.g. admin)">
+          </div>
+
+          <div class="input-box">
+            <label for="admin-password">Password</label>
+            <input type="password" id="admin-password" placeholder="Enter Password">
+          </div>
+
+          <div class="show-pass-row">
+            <input type="checkbox" id="toggle-pass" onclick="togglePassword()">
+            <label for="toggle-pass">Show Password</label>
+          </div>
+
+          <button type="submit" class="login-btn">Login to Portal</button>
+        </form>
+
+        <p class="demo-hint">Demo Credentials &rarr; ID: <strong>admin</strong> | Password: <strong>lpu123</strong></p>
+      </div>
+
+      <!-- TAB 2: FEATURES -->
+      <div id="tab-features" class="glass-card wide-card login-tab hidden">
+        <span class="pill-badge">PORTAL FEATURES</span>
+        <div class="feature-grid">
+          <div class="feature-item">
+            <h3>Live Summary Dashboard</h3>
+            <p>Track Total, Pending, Approved, and Cancelled common room bookings in real time.</p>
+          </div>
+          <div class="feature-item">
+            <h3>Zero Double-Booking</h3>
+            <p>Automatic validation stops two students from booking the same room and time slot.</p>
+          </div>
+          <div class="feature-item">
+            <h3>Smart Search &amp; Filters</h3>
+            <p>Find any student record instantly by Name, Reg No., Room Category, or Status.</p>
+          </div>
+          <div class="feature-item">
+            <h3>One-Click Status Control</h3>
+            <p>Admins can Approve, Complete, Edit, Cancel, or Delete bookings seamlessly.</p>
+          </div>
+        </div>
+        <button type="button" class="login-btn" style="margin-top: 18px;" onclick="openTab('home')">Go to Admin Login</button>
+      </div>
+
+      <!-- TAB 3: PUBLIC ENQUIRY -->
+      <div id="tab-enquiry" class="glass-card wide-card login-tab hidden">
+        <span class="pill-badge">STUDENT ENQUIRY &amp; HELPDESK</span>
+        <div class="public-enquiry-grid">
+          <div class="public-contact-info">
+            <h3>Need Help?</h3>
+            <p>Common room timing, booking rules, ya kisi bhi issue ke liye directly contact karein:</p>
+            <p><strong>Email:</strong> founders.lpuhostel@gmail.com</p>
+            <p><strong>Phone:</strong> +91 98765-43210</p>
+            <p><strong>Timings:</strong> 04:00 PM - 09:00 PM</p>
+          </div>
+          <form id="public-enquiry-form">
+            <div id="pub-enq-msg" class="alert-box hidden"></div>
+            <div class="input-box">
+              <label for="pub-name">Your Name</label>
+              <input type="text" id="pub-name" placeholder="Enter your name">
+            </div>
+            <div class="input-box">
+              <label for="pub-contact">Email / Mobile</label>
+              <input type="text" id="pub-contact" placeholder="Enter email or phone">
+            </div>
+            <div class="input-box">
+              <label for="pub-query">Your Question</label>
+              <textarea id="pub-query" rows="2" placeholder="Write your enquiry..."></textarea>
+            </div>
+            <button type="submit" class="login-btn">Submit Enquiry</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- TAB 4: TEAM FOUNDERS -->
+      <div id="tab-team" class="glass-card wide-card login-tab hidden">
+        <span class="pill-badge">TEAM FOUNDERS</span>
+        <p class="card-subtext">Built for CSE326 Project &bull; Powered by LPU</p>
+        <div class="team-grid">
+          <div class="team-member">
+            <div class="avatar">MS</div>
+            <h3>Mehul Sharma</h3>
+            <p>Founder &amp; Frontend Structure</p>
+          </div>
+          <div class="team-member">
+            <div class="avatar">H</div>
+            <h3>Himanshu</h3>
+            <p>Founder &amp; UI / Responsive Design</p>
+          </div>
+          <div class="team-member">
+            <div class="avatar">D</div>
+            <h3>Dibyajyoti</h3>
+            <p>Founder &amp; JavaScript Logic</p>
+          </div>
+        </div>
+        <button type="button" class="login-btn" style="margin-top: 18px;" onclick="openTab('home')">Back to Login</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== SCREEN 2: MAIN BOOKING PORTAL ==================== -->
+  <div id="portal-screen" class="hidden">
+
+    <!-- Portal Top Navbar -->
+    <header class="portal-nav">
+      <div class="portal-brand">
+        <strong>Powered by LPU</strong> &nbsp;|&nbsp; Hostel Common Room Portal
+      </div>
+      <div class="portal-links">
+        <a href="#sec-dashboard">Dashboard</a>
+        <a href="#sec-book">Book Room</a>
+        <a href="#sec-records">Bookings</a>
+        <a href="#sec-enquiry">Enquiry</a>
+        <button type="button" class="logout-btn" onclick="logoutAdmin()">Logout</button>
+      </div>
+    </header>
+
+    <!-- Portal Sub-Banner -->
+    <div class="portal-banner">
+      <h2>Hostel Common Room Booking Dashboard</h2>
+      <p>Team Founders: Mehul Sharma, Himanshu, Dibyajyoti &nbsp;|&nbsp; <span id="welcome-admin"></span></p>
+    </div>
+
+    <main class="container">
+
+      <!-- 1. Dashboard Summary View -->
+      <section id="sec-dashboard" class="dashboard">
+        <div class="card total">
+          <h3>Total Bookings</h3>
+          <p id="total-count">0</p>
+        </div>
+        <div class="card pending">
+          <h3>Pending</h3>
+          <p id="pending-count">0</p>
+        </div>
+        <div class="card approved">
+          <h3>Approved</h3>
+          <p id="approved-count">0</p>
+        </div>
+        <div class="card cancelled">
+          <h3>Cancelled</h3>
+          <p id="cancelled-count">0</p>
+        </div>
+      </section>
+
+      <!-- Success / Error Message Box -->
+      <div id="message-box" class="message hidden"></div>
+
+      <!-- 2. Structured Booking Form (Add & Update) -->
+      <section id="sec-book" class="panel">
+        <h2 id="form-title">Book a Common Room</h2>
+        <form id="booking-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="student-name">Student Name *</label>
+              <input type="text" id="student-name" placeholder="Enter student full name">
+            </div>
+
+            <div class="form-group">
+              <label for="reg-no">Registration Number *</label>
+              <input type="text" id="reg-no" placeholder="e.g. 12611906">
+            </div>
+
+            <div class="form-group">
+              <label for="room-category">Common Room Category *</label>
+              <select id="room-category">
+                <option value="">-- Select Room --</option>
+                <option value="TV Lounge">TV Lounge</option>
+                <option value="Indoor Games Room">Indoor Games Room (TT / Carrom)</option>
+                <option value="Group Study Hall">Group Study Hall</option>
+                <option value="Music & Activity Room">Music &amp; Activity Room</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="booking-date">Booking Date *</label>
+              <input type="date" id="booking-date">
+            </div>
+
+            <div class="form-group">
+              <label for="time-slot">Time Slot *</label>
+              <select id="time-slot">
+                <option value="">-- Select Time Slot --</option>
+                <option value="04:00 PM - 05:00 PM">04:00 PM - 05:00 PM</option>
+                <option value="05:00 PM - 06:00 PM">05:00 PM - 06:00 PM</option>
+                <option value="06:00 PM - 07:00 PM">06:00 PM - 07:00 PM</option>
+                <option value="08:00 PM - 09:00 PM">08:00 PM - 09:00 PM</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="purpose">Purpose / Activity *</label>
+              <input type="text" id="purpose" placeholder="e.g. Cricket match, Group study">
+            </div>
+          </div>
+
+          <div class="form-buttons">
+            <button type="submit" id="submit-btn" class="btn btn-primary">Submit Booking</button>
+            <button type="button" id="cancel-edit-btn" class="btn btn-secondary hidden" onclick="resetForm()">Cancel Edit</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 3. Search, Filter & Status Tracking Table -->
+      <section id="sec-records" class="panel">
+        <h2>Booking Records &amp; Status Tracking</h2>
+
+        <div class="filter-bar">
+          <input type="text" id="search-input" placeholder="Search by Student Name or Reg No..." onkeyup="renderTable()">
+
+          <select id="filter-category" onchange="renderTable()">
+            <option value="All">All Categories</option>
+            <option value="TV Lounge">TV Lounge</option>
+            <option value="Indoor Games Room">Indoor Games Room</option>
+            <option value="Group Study Hall">Group Study Hall</option>
+            <option value="Music & Activity Room">Music &amp; Activity Room</option>
+          </select>
+
+          <select id="filter-status" onchange="renderTable()">
+            <option value="All">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Approved">Approved</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+
+          <button type="button" class="btn btn-secondary" onclick="clearFilters()">Reset</button>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Student Details</th>
+                <th>Room Category</th>
+                <th>Date &amp; Slot</th>
+                <th>Purpose</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="booking-list"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. Portal Enquiry Section -->
+      <section id="sec-enquiry" class="panel">
+        <h2>Have an Enquiry? Contact Us</h2>
+        <div class="enquiry-grid">
+          <div class="contact-box">
+            <h3>Hostel Helpdesk &amp; Team Support</h3>
+            <p>Kisi bhi booking query, room timing, ya special permission ke liye contact karein:</p>
+            <p><strong>Email:</strong> <a href="mailto:founders.lpuhostel@gmail.com">founders.lpuhostel@gmail.com</a></p>
+            <p><strong>Contact No:</strong> +91 98765-43210</p>
+            <p><strong>Helpdesk Hours:</strong> 04:00 PM - 09:00 PM (Daily)</p>
+          </div>
+
+          <div>
+            <div id="enquiry-status" class="message hidden"></div>
+            <form id="enquiry-form">
+              <div class="form-group">
+                <label for="enq-name">Your Name *</label>
+                <input type="text" id="enq-name" placeholder="Enter your name">
+              </div>
+              <div class="form-group" style="margin-top: 10px;">
+                <label for="enq-contact">Email or Mobile Number *</label>
+                <input type="text" id="enq-contact" placeholder="Enter email or mobile number">
+              </div>
+              <div class="form-group" style="margin-top: 10px;">
+                <label for="enq-message">Your Enquiry *</label>
+                <textarea id="enq-message" rows="3" placeholder="Write your query here..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="margin-top: 12px;">Send Enquiry</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p><strong>Powered by LPU</strong> &bull; Hostel Common Room Booking Portal</p>
+      <p>Developed by <strong>Founders - Mehul Sharma, Himanshu, Dibyajyoti</strong> (CSE326)</p>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
